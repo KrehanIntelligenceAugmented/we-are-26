@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>WE ARE 26 — FIFA WM 2026 Österreich</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+  --old-glory-red:#B22234;
+  --old-glory-blue:#3C3B6E;
+  --liberty-blue:#1B2A4E;
+  --steel-blue:#2A4D8F;
+  --bright-red:#E4002B;
+  --cream:#F5F1E8;
+  --pure-white:#FFFFFF;
+  --gold:#C9A961;
+
+  --ink:#0B1228;
+  --ink-2:#142042;
+  --ink-3:#1E2D52;
+
+  --line:rgba(245,241,232,0.10);
+  --line-strong:rgba(245,241,232,0.24);
+
+  --orf:#E4002B;
+  --servus:#FFFFFF;
+
+  --aut-r:#ED2939;
+  --aut-w:#FFFFFF;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+
+.hero{
+  position:relative;
+  min-height:100vh;
+  padding:32px 24px 56px;
+  background:var(--liberty-blue);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 80px,
+      rgba(228,0,43,0.04) 80px,
+      rgba(228,0,43,0.04) 160px
+    );
+}
+
+.hero-26{
+  position:absolute;
+  bottom:-80px;
+  right:-40px;
+  font-family:'Anton',sans-serif;
+  font-size:min(80vw,580px);
+  line-height:0.78;
+  color:transparent;
+  -webkit-text-stroke:1.5px rgba(228,0,43,0.15);
+  pointer-events:none;
+}
+
+.hero-top{
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.badge{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  border:1px solid var(--cream);
+  padding:8px 14px;
+  background:rgba(11,18,40,0.5);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  margin-top:auto;
+}
+
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.32em;
+  text-transform:uppercase;
+  margin-bottom:18px;
+  color:var(--cream);
+}
+
+.hero-title{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(56px,12vw,156px);
+  line-height:0.84;
+  text-transform:uppercase;
+  margin-bottom:24px;
+}
+
+.hero-title .accent{
+  color:var(--bright-red);
+}
+
+.hero-sub{
+  max-width:720px;
+  color:rgba(245,241,232,0.8);
+  font-size:18px;
+  line-height:1.6;
+}
+
+.legend{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(11,18,40,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--bright-red);
+  padding:14px 24px;
+  display:flex;
+  justify-content:center;
+  gap:24px;
+  flex-wrap:wrap;
+}
+
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+}
+
+.legend-dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+}
+
+.legend-orf{
+  background:var(--orf);
+}
+
+.legend-servus{
+  background:white;
+}
+
+.section{
+  max-width:1200px;
+  margin:0 auto;
+  padding:80px 24px;
+}
+
+.section-title{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(42px,7vw,76px);
+  line-height:0.9;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+
+.section-sub{
+  color:rgba(245,241,232,0.7);
+  max-width:720px;
+  margin-bottom:48px;
+}
+
+.matches{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+  gap:16px;
+}
+
+.match{
+  background:var(--ink-2);
+  border:1px solid var(--line);
+  border-top:3px solid var(--orf);
+  padding:20px;
+  transition:0.25s ease;
+}
+
+.match:hover{
+  transform:translateY(-4px);
+  background:var(--ink-3);
+}
+
+.match.servus{
+  border-top:3px solid white;
+}
+
+.match.aut{
+  background:
+    linear-gradient(
+      135deg,
+      rgba(237,41,57,0.15) 0%,
+      var(--ink-2) 60%
+    );
+}
+
+.match-channel{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+.match-teams{
+  font-family:'Anton',sans-serif;
+  font-size:28px;
+  line-height:1.05;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+
+.match-vs{
+  color:var(--bright-red);
+  font-size:14px;
+}
+
+.match-times{
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  display:flex;
+  gap:20px;
+}
+
+.time-block{
+  flex:1;
+}
+
+.time-label{
+  display:block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:rgba(245,241,232,0.55);
+  margin-bottom:4px;
+}
+
+.time-value{
+  font-family:'Anton',sans-serif;
+  font-size:28px;
+}
+
+.footer{
+  margin-top:80px;
+  text-align:center;
+}
+
+.footer-top{
+  height:8px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--bright-red) 0 calc(100% / 14),
+      var(--cream) calc(100% / 14) calc(2 * 100% / 14)
+    );
+}
+
+.footer-inner{
+  background:var(--liberty-blue);
+  padding:56px 24px;
+}
+
+.footer-26{
+  font-family:'Anton',sans-serif;
+  font-size:120px;
+  line-height:1;
+}
+
+.footer-tag{
+  font-family:'Anton',sans-serif;
+  font-size:36px;
+  letter-spacing:0.12em;
+  margin-bottom:24px;
+}
+
+.footer-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:rgba(245,241,232,0.5);
+  line-height:1.8;
+}
+
+.footer-meta a{
+  color:var(--cream);
+  text-decoration:none;
+  border-bottom:1px solid var(--bright-red);
+}
+
+@media(max-width:600px){
+
+  .hero{
+    padding:24px 18px 40px;
+  }
+
+  .section{
+    padding:56px 18px;
+  }
+
+  .matches{
+    grid-template-columns:1fr;
+  }
+
+  .footer-26{
+    font-size:80px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+
+  <div class="hero-26">26</div>
+
+  <div class="hero-top">
+    <div class="badge">
+      ★ FIFA WM 2026 ★ USA · CAN · MEX
+    </div>
+  </div>
+
+  <div class="hero-content">
+
+    <div class="hero-eyebrow">
+      SENDEPLAN VORRUNDE · ÖSTERREICH · MESZ
+    </div>
+
+    <h1 class="hero-title">
+      WE ARE<br>
+      TWENTY<br>
+      <span class="accent">SIX.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Alle Vorrundenspiele der FIFA Weltmeisterschaft 2026
+      im österreichischen Fernsehen — modern visualisiert
+      im Americana Broadcast Design.
+    </p>
+
+  </div>
+
+</header>
+
+<div class="legend">
+
+  <div class="legend-item">
+    <span class="legend-dot legend-orf"></span>
+    ORF 1
+  </div>
+
+  <div class="legend-item">
+    <span class="legend-dot legend-servus"></span>
+    SERVUS TV
+  </div>
+
+</div>
+
+<main class="section">
+
+  <h2 class="section-title">
+    VORRUNDE — TAG FÜR TAG
+  </h2>
+
+  <p class="section-sub">
+    Beispielhafte Darstellung des Sendeplans.
+  </p>
+
+  <div class="matches">
+
+    <div class="match">
+
+      <div class="match-channel">
+        ORF 1
+      </div>
+
+      <div class="match-teams">
+        MEXIKO <span class="match-vs">VS</span> SÜDAFRIKA
+      </div>
+
+      <div class="match-times">
+
+        <div class="time-block">
+          <span class="time-label">Anstoß</span>
+          <div class="time-value">21:00</div>
+        </div>
+
+        <div class="time-block">
+          <span class="time-label">Übertragung ab</span>
+          <div class="time-value">20:30</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="match servus">
+
+      <div class="match-channel">
+        SERVUS TV
+      </div>
+
+      <div class="match-teams">
+        USA <span class="match-vs">VS</span> PARAGUAY
+      </div>
+
+      <div class="match-times">
+
+        <div class="time-block">
+          <span class="time-label">Anstoß</span>
+          <div class="time-value">03:00</div>
+        </div>
+
+        <div class="time-block">
+          <span class="time-label">Übertragung ab</span>
+          <div class="time-value">02:30</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="match aut">
+
+      <div class="match-channel">
+        ORF 1 · ÖSTERREICH
+      </div>
+
+      <div class="match-teams">
+        ÖSTERREICH <span class="match-vs">VS</span> JORDANIEN
+      </div>
+
+      <div class="match-times">
+
+        <div class="time-block">
+          <span class="time-label">Anstoß</span>
+          <div class="time-value">06:00</div>
+        </div>
+
+        <div class="time-block">
+          <span class="time-label">Übertragung ab</span>
+          <div class="time-value">05:30</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+
+  <div class="footer-top"></div>
+
+  <div class="footer-inner">
+
+    <div class="footer-26">26</div>
+
+    <div class="footer-tag">
+      ★ WE ARE 26 ★
+    </div>
+
+    <div class="footer-meta">
+      Quelle Sender-Aufteilung:
+      <a href="https://tv.orf.at/stories/fussball_wm122.html" target="_blank">
+        tv.ORF.at
+      </a>
+      <br><br>
+      Stand 06.05.2026 · Design Prototype
+    </div>
+
+  </div>
+
+</footer>
+
+</body>
+</html>
